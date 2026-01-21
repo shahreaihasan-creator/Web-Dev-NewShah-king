@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        :root {
+            --bg: #020406;
+            --neon: #39ff14;
+            --neon-glow: rgba(57, 255, 20, 0.4);
+            --lamp-off: #161b22;
+        }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+            /* Enables 3D animations */
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 120px;
+        }
+
+        /* --- PRO LAMP DESIGN --- */
+        .lamp-pro {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .shade {
+            width: 100px;
+            height: 85px;
+            background: var(--lamp-off);
+            border-radius: 25px 25px 5px 5px;
+            position: relative;
+            transition: 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 10;
+        }
+
+        /* Interactive Eyes */
+        .eye-socket {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            padding-top: 30px;
+        }
+
+        .eye {
+            width: 10px;
+            height: 10px;
+            background: #000;
+            border-radius: 50%;
+            position: relative;
+            opacity: 0.2;
+        }
+
+        .stand {
+            width: 14px;
+            height: 120px;
+            background: linear-gradient(to bottom, var(--lamp-off), #000);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Physics Pull String */
+        .pull-chain {
+            cursor: pointer;
+            padding: 10px;
+            transform-origin: top;
+            transition: transform 0.2s cubic-bezier(0.5, 0, 0.5, 1.5);
+        }
+
+        .pull-chain:active {
+            transform: scaleY(1.4);
+        }
+
+        /* Stretch effect */
+
+        .string {
+            width: 3px;
+            height: 50px;
+            background: #444;
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .bead {
+            width: 14px;
+            height: 14px;
+            background: #888;
+            border-radius: 50%;
+            margin: -5px auto 0;
+            box-shadow: inset -2px -2px 5px #000;
+        }
+
+        /* --- PRO LOGIN CARD (The Mator) --- */
+        .login-mator {
+            background: #0d1117;
+            width: 320px;
+            padding: 45px;
+            border-radius: 28px;
+            border: 1px solid #21262d;
+            text-align: center;
+
+            /* 3D Hidden State */
+            opacity: 0;
+            transform: rotateY(-30deg) translateZ(-200px) translateX(50px);
+            filter: brightness(0) blur(20px);
+            pointer-events: none;
+
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        h2 {
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 35px;
+            transition: 0.3s;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: #010409;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            color: #fff;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: var(--neon);
+            outline: none;
+        }
+
+        .btn-pro {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #21262d;
+            border: none;
+            border-radius: 12px;
+            color: #484f58;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        /* --- POWER ON ANIMATIONS --- */
+        body.power-on .shade {
+            background: #fff;
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.4), 0 0 120px rgba(57, 255, 20, 0.2);
+        }
+
+        body.power-on .eye {
+            opacity: 1;
+        }
+
+        body.power-on .login-mator {
+            opacity: 1;
+            transform: rotateY(0) translateZ(0) translateX(0);
+            filter: brightness(1) blur(0px);
+            pointer-events: all;
+            border: 1px solid var(--neon);
+            box-shadow: 0 0 40px var(--neon-glow);
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        body.power-on .btn-pro {
+            background: var(--neon);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon);
+        }
+
+        /* Rhythmic Heartbeat Glow */
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--neon-glow);
+                border-color: rgba(57, 255, 20, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 50px var(--neon-glow);
+                border-color: var(--neon);
+            }
+        }
+
+        /* Screen Flicker Logic */
+        .flicker-run {
+            animation: flicker-pro 0.4s ease-out;
+        }
+
+        @keyframes flicker-pro {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            20% {
+                opacity: 0.1;
+            }
+
+            35% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="lamp-pro">
+            <div class="shade">
+                <div class="eye-socket">
+                    <div class="eye" id="eye-l"></div>
+                    <div class="eye" id="eye-r"></div>
+                </div>
+            </div>
+            <div class="stand"></div>
+            <div class="pull-chain" onclick="handlePower()">
+                <div class="string"></div>
+                <div class="bead"></div>
+            </div>
+        </div>
+
+        <div class="login-mator" id="mator">
+            <h2>Don't Login</h2>
+            <input type="text" class="input-box" placeholder="Username">
+            <input type="password" class="input-box" placeholder="Password">
+            <button class="btn-pro">Only Testing</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mouse Tracking for Eyes
+        document.addEventListener('mousemove', (e) => {
+            const eyes = document.querySelectorAll('.eye');
+            eyes.forEach(eye => {
+                const rect = eye.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / 30;
+                const y = (e.clientY - rect.top) / 30;
+                eye.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // 2. Power Toggle Logic
+        function handlePower() {
+            const body = document.body;
+            const mator = document.getElementById('mator');
+
+            const isTurningOn = !body.classList.contains('power-on');
+            body.classList.toggle('power-on');
+
+            if (isTurningOn) {
+                mator.classList.add('flicker-run');
+                setTimeout(() => mator.classList.remove('flicker-run'), 500);
+            }
+        }
+    </script>
+</body>
+
+</html>
